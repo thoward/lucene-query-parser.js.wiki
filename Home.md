@@ -1,0 +1,1 @@
+Welcome to the lucene-query-parser.js wiki!
