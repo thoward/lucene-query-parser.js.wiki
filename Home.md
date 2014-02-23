@@ -77,6 +77,12 @@ Wildcards (`fo*`, `f?o`) will be part of the term value.
 
 Escaping Special Characters as described in the [Lucene Documentation](http://lucene.apache.org/java/2_9_4/queryparsersyntax.html#Escaping Special Characters) is not supported and generally speaking, will break the parser.
 
+### Incomplete Implementation of - and + Operators
+
+Currently, the `-` and `+` operators only function on **the terms themselves**, not on field names or clauses. 
+
+So, `field:-"term"` or `field:+term` or `field:(+term -"term2")` will work fine, but `-(field:term) +(field:term2)` or `-field:term +field:term2` will not.
+   
 ### Conjunction Operators Before Terms
 
 Conjunction operators that appear at the beginning of the query violate the logic of the syntax, and are currently "mostly" ignored. The last element will be returned. 
@@ -94,7 +100,7 @@ For example:
       Query: OR AND foo
       Return: { "left": { "field": "<implicit>", "term": "foo" } } 
 ```
-   
+
 ## Unit Tests
 
 To run the unit tests, just open [SpecRunner.html](https://github.com/thoward/lucene-query-parser.js/blob/master/test/SpecRunner.html) in any browser. Unit tests are built with [Jasmine](http://pivotal.github.com/jasmine/).
