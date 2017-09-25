@@ -59,7 +59,9 @@ A range expression has the following structure:
     'field': string,         // field name
     'term_min': string,      // minimum value (left side) of range
     'term_max': string,      // maximum value (right side) of range
-    'inclusive': boolean     // inclusive ([...]) or exclusive ({...}) 
+    'inclusive': boolean     // true: range is inclusive ([...]) or false: exclusive ({...}) 
+    'inclusive_min': boolean     // true: min value is inclusive ([...) or false: exclusive ({...)
+    'inclusive_max': boolean     // true: max value is inclusive (...]) or false: exclusive (...})
 }
 ```
 
@@ -75,17 +77,23 @@ Wildcards (`fo*`, `f?o`) will be part of the term value.
 
 ### Escaping Special Characters
 
-Escaping Special Characters as described in the [Lucene Documentation](http://lucene.apache.org/java/2_9_4/queryparsersyntax.html#Escaping Special Characters) is not supported and generally speaking, will break the parser.
+Escaping Special Characters as described in the [Lucene Documentation](http://lucene.apache.org/core/2_9_4/queryparsersyntax.html#Escaping%20Special%20Characters) is not supported and generally speaking, will break the parser.
+
+See [issue #1](https://github.com/thoward/lucene-query-parser.js/issues/1) for more details.
 
 ### Incomplete Implementation of - and + Operators
 
 Currently, the `-` and `+` operators only function on **the terms themselves**, not on field names or clauses. 
 
 So, `field:-"term"` or `field:+term` or `field:(+term -"term2")` will work fine, but `-(field:term) +(field:term2)` or `-field:term +field:term2` will not.
+
+See [issue #3](https://github.com/thoward/lucene-query-parser.js/issues/3) for more details.
    
-### Conjunction Operators Before Terms
+### Conjunction Operators Before Terms and Multiple Operators
 
 Conjunction operators that appear at the beginning of the query violate the logic of the syntax, and are currently "mostly" ignored. The last element will be returned. 
+
+Also, multiple operators in any position are not supported and only the first one will be returned. No error will be generated. 
 
 For example:
   
@@ -99,7 +107,13 @@ For example:
 
       Query: OR AND foo
       Return: { "left": { "field": "<implicit>", "term": "foo" } } 
+
+      Query: foo:bar OR NOT baz:qux
+      Return: { "operator": "NOT" } 
+
 ```
+
+See [issue #19](https://github.com/thoward/lucene-query-parser.js/issues/19) for more details.
 
 ## Unit Tests
 
