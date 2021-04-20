@@ -120,6 +120,6 @@ See [issue #19](https://github.com/thoward/lucene-query-parser.js/issues/19) for
 To run the unit tests, just open [SpecRunner.html](https://github.com/thoward/lucene-query-parser.js/blob/master/test/SpecRunner.html) in any browser. Unit tests are built with [Jasmine](http://pivotal.github.com/jasmine/).
 
 ## Grammar
-The parser is auto-generated from a PEG implementation in Javascript called [PEG.js](http://pegjs.majda.cz/) using the grammar file [lucene-query-parser.grammar](https://github.com/thoward/lucene-query-parser.js/blob/master/lucene-query.grammar).
+The parser is auto-generated from a PEG implementation in Javascript called [PEG.js](https://pegjs.org/) using the grammar file [lucene-query-parser.grammar](https://github.com/thoward/lucene-query-parser.js/blob/master/lucene-query.grammar).
 
-To test the grammar without using the generated parser, or if you want to modify it, [try out PEG.js online](http://pegjs.majda.cz/online). This is a handy way to test an arbitrary query and see what the results will be like or debug a problem with the parser for a given piece of data.
+To test the grammar without using the generated parser, or if you want to modify it, [try out PEG.js online](https://pegjs.org/online). This is a handy way to test an arbitrary query and see what the results will be like or debug a problem with the parser for a given piece of data.
